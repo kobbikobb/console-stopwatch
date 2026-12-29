@@ -243,7 +243,9 @@ describe("app run", () => {
         // says nothing about its size and still says it is a TTY is treated as
         // one whose size has not come back yet, and the app waits.
         useTerminal();
-        restoreEnv("TERM", originalTerm);
+        // Only the tests for dumb terminals should disable cursor movement.
+        // The shell running Jest may itself have TERM=dumb.
+        delete process.env.TERM;
         settingsHome = fs.mkdtempSync(
             path.join(os.tmpdir(), "stopwatch-test-"),
         );
