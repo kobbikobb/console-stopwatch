@@ -48,3 +48,7 @@ the one you left it on. It is kept in `~/.config/console-stopwatch/settings.json
 (or `$XDG_CONFIG_HOME` when that is set), and nothing is written there until you
 press the key. A terminal too small for whichever display you asked for still
 gets the single line rather than something drawn off the edge.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) for local setup and testing.
