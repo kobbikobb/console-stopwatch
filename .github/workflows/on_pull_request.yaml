@@ -11,10 +11,10 @@ jobs:
 
     steps:
       - name: Checkout the code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
           node-version: 20
 
@@ -29,3 +29,25 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Run tests from a non-interactive shell
+        env:
+          TERM: dumb
+        run: npm test -- --runInBand
+
+      - name: Check that the built stopwatch prints a time and quits
+        run: node test/cli-smoke.mjs
