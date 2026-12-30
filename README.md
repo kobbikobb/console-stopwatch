@@ -15,6 +15,9 @@ Simple stopwatch for the console. Simple and quick 🚀
 -   Press `n` to create a new timer ✨
 -   Press `space` to pause or resume the current timer ✨
 -   Press `↑` or `↓` to switch between timers ✨
+-   Press `Delete` to remove the current timer and select the previous one
+    (or the next one if you removed the first). Other timers keep their times
+    and running or paused states. The last remaining timer cannot be deleted.
 -   Press `d` to switch between the block digits and a single line of text ✨
 -   Press `ctrl+c` or `escape` to exit ✨
 
