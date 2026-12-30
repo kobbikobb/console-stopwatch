@@ -86,6 +86,47 @@ describe("Timers", () => {
         });
     });
 
+    describe("deleting the current timer", () => {
+        it("keeps the last remaining timer running", () => {
+            const timers = new Timers();
+            const only = timers.getCurrentTimer();
+            only.start();
+
+            timers.deleteCurrentTimer();
+
+            expect(timers.getCurrentTimer()).toBe(only);
+            expect(only.isRunning()).toBe(true);
+        });
+
+        it("selects the previous timer without stopping or resetting it", () => {
+            const timers = new Timers();
+            const first = timers.getCurrentTimer();
+            first.start(new Date(100));
+            timers.addTimer().start();
+            const last = timers.addTimer();
+            timers.moveUp();
+
+            timers.deleteCurrentTimer();
+
+            expect(timers.getCurrentTimer()).toBe(first);
+            expect(first.isRunning()).toBe(true);
+            expect(first.getMilliseconds(new Date(350))).toBe(250);
+            expect(timers.getOtherTimers()).toEqual([last]);
+        });
+
+        it("selects the next timer when deleting the first", () => {
+            const timers = new Timers();
+            const second = timers.addTimer();
+            timers.moveUp();
+
+            timers.deleteCurrentTimer();
+
+            expect(timers.getCurrentTimer()).toBe(second);
+            expect(second.isRunning()).toBe(false);
+            expect(timers.getOtherTimers()).toEqual([]);
+        });
+    });
+
     describe("moving between timers", () => {
         it("should not move past the first timer", () => {
             const timers = new Timers();

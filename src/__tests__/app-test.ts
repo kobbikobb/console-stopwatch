@@ -612,6 +612,20 @@ describe("app run", () => {
                 expectWriteToContainLastTime("00:00.05");
                 expect(lastWrite()).not.toContain("00:00.15");
             },
+            deleteTimer(press) {
+                startRun();
+                jest.advanceTimersByTime(100);
+                process.stdin.emit("data", Buffer.from("n"));
+                jest.advanceTimersByTime(300);
+
+                press();
+
+                // Down cannot return to the removed timer. The previous one
+                // stays paused at the time it had when the new one started.
+                process.stdin.emit("keypress", "", { name: "down" });
+                jest.advanceTimersByTime(50);
+                expectWriteToContainLastTime("00:00.10");
+            },
             toggleDisplay(press) {
                 // The one action with no effect on the plain line, so this is the
                 // only one that needs a terminal the digits fit in.
@@ -730,7 +744,6 @@ describe("app run", () => {
                 "return",
                 "tab",
                 "backspace",
-                "delete",
                 "home",
                 "end",
                 "pageup",
