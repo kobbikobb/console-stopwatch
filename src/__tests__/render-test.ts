@@ -259,9 +259,12 @@ describe("render", () => {
                 "toggle",
                 "quit",
             ]);
-            // The two that work, are in the README, and are not in the menu. They
-            // are the price of the gate: naming them is twenty-two more columns.
-            expect(actions(false)).toEqual(["moveUp", "moveDown"]);
+            // Shortcuts documented in the README but omitted to save columns.
+            expect(actions(false)).toEqual([
+                "moveUp",
+                "moveDown",
+                "deleteTimer",
+            ]);
         });
 
         it("should name every key the menu marks, in the table's order", () => {

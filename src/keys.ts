@@ -6,6 +6,7 @@
 export type KeyAction =
     | "reset"
     | "newTimer"
+    | "deleteTimer"
     | "toggleDisplay"
     | "toggle"
     | "quit"
@@ -78,9 +79,7 @@ export const BINDINGS: KeyBinding[] = [
         action: "quit",
         inMenu: true,
     },
-    // The two the menu leaves out, a decision and not an oversight: the arrows
-    // work and the README says so, but naming them costs the gate more columns
-    // than the block digits are worth.
+    // Keep these shortcuts in the README so the menu still fits narrow terminals.
     {
         keys: [{ name: "up" }],
         shownAs: "\u2191",
@@ -93,6 +92,13 @@ export const BINDINGS: KeyBinding[] = [
         shownAs: "\u2193",
         label: "switch",
         action: "moveDown",
+        inMenu: false,
+    },
+    {
+        keys: [{ name: "delete" }],
+        shownAs: "del",
+        label: "delete",
+        action: "deleteTimer",
         inMenu: false,
     },
 ];

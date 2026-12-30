@@ -136,6 +136,9 @@ export function run(terminal: Terminal): RunHandle {
             timers.addTimerAfterCurrent();
             timers.startCurrentTimer();
         },
+        deleteTimer() {
+            timers.deleteCurrentTimer();
+        },
         moveUp() {
             timers.moveUp();
         },
