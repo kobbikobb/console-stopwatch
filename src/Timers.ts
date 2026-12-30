@@ -42,6 +42,14 @@ export class Timers {
         this.getCurrentTimer().reset();
     }
 
+    deleteCurrentTimer() {
+        if (this.timers.length === 1) {
+            return;
+        }
+        this.timers.splice(this.index, 1);
+        this.moveUp();
+    }
+
     toggleCurrentTimer() {
         this.getCurrentTimer().toggle();
     }
